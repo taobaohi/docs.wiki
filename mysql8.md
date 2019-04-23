@@ -1,5 +1,6 @@
 ```shell
 # 安装启动
+# https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/
 sudo wget https://dev.mysql.com/get/mysql80-community-release-el7-2.noarch.rpm
 sudo rpm -Uvh mysql80-community-release-el7-2.noarch.rpm
 sudo yum install mysql-community-server

@@ -1,0 +1,12 @@
+```shell
+# 安装启动
+sudo wget https://dev.mysql.com/get/mysql80-community-release-el7-2.noarch.rpm
+sudo rpm -Uvh mysql80-community-release-el7-2.noarch.rpm
+sudo yum install mysql-community-server
+sudo systemctl start mysqld
+sudo systemctl status status
+# 修改密码
+sudo grep 'temporary password' /var/log/mysqld.log
+mysql -uroot -p
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'aaa@aaa';
+```

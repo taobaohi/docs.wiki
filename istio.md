@@ -3,12 +3,12 @@
 见闻后端开发团队仍然以 Golang 为主，不同业务线的技术选型不尽相同，同时存在 Python，Java 服务，这就需要 SRE 提供更易接入的微服务基础组件，常见的方案就是为每种语言提供适配的微服务基础组件，但痛点是基础组件更新维护的成本较高。
 为了解决痛点，我们将目光放到服务网格，它能利用基础设施下沉来解决多语言基础库依赖的问题，不同的语言不需要再引入各种不同的服务发现、监控等依赖库，只需简单的配置并运行在给定的环境下，就能享有服务发现、流量监控、链路追踪等功能，同时网络作为最重要的通信组件，可以基于它实现很多复杂的功能，譬如智能路由、服务熔断降级等。
   2. 监控
-Istio通过mixer来搜集上报的遥测数据， 并自带Prometheus、Grafana等监控组件, 可方便的对服务状态进行监控。见闻目前监控在用istio自带的, 利用Preomeheus 拉取集群指标, 经由Grafana看板展示，可直观展示出各种全局指标及应用服务指标， 包括全局QPS、全局调用成功率、各服务延时分布情况、QPS及状态码分布等(如下图所示)， 基本满足监控所需。存储暂未做持久化操作, 采用Promethus的默认的内存存储, 数据的存储策略可通过设定 Prometheus的启动参数`--storage.tsdb.retention`来设定, 见闻生产时间设定为了6h。
-  
-Prometheus 服务由于数据存储原因会消耗大量内存, 所以在部署时建议将Prometheus 部署在专有的大内存node节点上, 这样如果内存使用过大导致 该node节点报错 也不会对别的服务造成影响. Istio mixer担负着全网的遥测数据搜集任务，容易成为性能瓶颈， 建议和Prometheus一样将其部署在专有节点上， 避免出现问题时对应用服务造成影响。
+Istio通过mixer来搜集上报的遥测数据， 并自带Prometheus、Grafana等监控组件, 可方便的对服务状态进行监控。见闻目前监控在用istio自带的, 利用Preomeheus 拉取集群指标, 经由Grafana看板展示，可直观展示出各种全局指标及应用服务指标， 包括全局QPS、全局调用成功率、各服务延时分布情况、QPS及状态码分布等(如下图所示)， 基本满足监控所需。存储暂未做持久化操作, 采用Promethus的默认的内存存储, 数据的存储策略可通过设定 Prometheus的启动参数`--storage.tsdb.retention`来设定, 见闻生产时间设定为了6h。Prometheus 服务由于数据存储原因会消耗大量内存, 所以在部署时建议将Prometheus 部署在专有的大内存node节点上, 这样如果内存使用过大导致该node节点报错 也不会对别的服务造成影响. Istio mixer担负着全网的遥测数据搜集任务，容易成为性能瓶颈， 建议和Prometheus一样将其部署在专有节点上， 避免出现问题时对应用服务造成影响。
+
 3. 链路追踪
 envoy原生支持分布式链路追踪， 如jaeger、zipkin等，见闻生产选择了Istio自带的jaeger作为自身链路追踪系统。 默认 jaeger服务为all_in_one形式, 包含jaeger-collect、 jaeger-query、jaeger-agent等组件，数据存储在内存中。见闻测试集群采用了此种部署形式。见闻生产环境基于性能与数据持久性考虑，基于cassandra存储搭建了单独的jaeger-collect、jaeger-query服务。jaeger兼容zipkin, 可以通过设定istio configmap中的`zipkinAddress`参数值为jaeger-collector对应地址, 来设置proxy的trace上报地址.  同时通过设置istio-pilot 环境变量`PILOT_TRACE_SAMPLING`来设置tracing的采样率, 见闻生产采用了1%的采样率.
 tracing不像istio监控系统一样对业务代码完全无侵入性。envoy 在收发请求时若发现该请求没有相关trace headers, 就会为该请求自动创建。tracing的实现需要对业务代码稍作变动，这个变动主要用来传递trace相关的header，以便将一次调用产生的各个span串联起来。见闻底层采用 grpc 微服务框架，在Gateway层面将trace header 加入到入口grpc调用的context中，从而将trace headers 逐级传递下去(如下图)。
+
 4. 容器就绪探活
 Istio通过向Pod注入Sidecar接管流量的形式实现服务治理， 那么就会有Sidecar与业务容器状态不同步的可能， 从而造成各种的调用问题（如下图）。
 ① Sidecar就绪时间晚于业务容器：业务容器此时若发起调用，由于Sidecar还未就绪， 就会出现类似 no healthy upstream之类错误。若此时该Pod接收请求，就又会出现类似  upstream connect error 错误。
@@ -37,6 +37,7 @@ API Server强依赖：
   ① Pilot Discovery组件1.0.0版本有很大性能问题，CPU占用过高。升至1.0.6版后，观察到CPU降至1.0.0版1/10。
   ② Istio社区很活跃，需要时刻注意Istio最新版本，查看新版各个组件的性能优化及bug修复情况，将Istio当做高度模块化的系统，单独升级某些组件。
 
+## QA
 Q1：加sidecar之后优雅关闭问题。
 A：没太理解你的点。优雅关闭指的是优雅销毁某Pod吗？ 销毁时Pilot会监听到该变动，下发新的配置到给sidecar中， 已保证各sidecar配置的有效性。
 Q1 补充：补充一下问题，我现在遇到的问题是，pod上同时部署了sidecar和业务container，当pod被删除时，sidecar和业务container同时被干掉，业务container里有一些优雅关闭的注销，比如说注销consul，此时请求已经打不出去了。就是这个优雅关闭，不知道描述的清楚不。

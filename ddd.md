@@ -9,11 +9,11 @@ DDD将一个软件系统的核心业务功能集中在一个核心域里面，�
 
 * 战术设计
   * 行为饱满的领域对象
-  * 实体vs值对象（Entity vs Value Object）
-  * 聚合（Aggregate）
-  * 领域服务（Domain Service）
-  * 资源库（Repository）
-  * 领域事件（Domain Event）
+  * 实体vs值对象(Entity vs Value Object)
+  * 聚合(Aggregate)
+  * 领域服务(Domain Service)
+  * 资源库(Repository)
+  * 领域事件(Domain Event)
 
 
 # domain subdomain

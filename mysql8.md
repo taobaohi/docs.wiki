@@ -33,7 +33,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY 'aaa@aaa';
 $ SHOW VARIABLES LIKE 'validate_password%';
 
 ```
-
+## CREATE TABLE
 ```sql
 CREATE TABLE `db_name`.`hdic_county` (
   `city_id` bigint(20) DEFAULT NULL COMMENT '市id',

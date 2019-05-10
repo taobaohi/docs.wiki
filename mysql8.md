@@ -10,7 +10,7 @@ sudo systemctl status status
 ## yum install
 ```shell
 $ mkdir -p /mysql/datadir
-$ docker run --name mysql --net=host -v /mysql/datadir:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=c21mysql2019 -e "TZ=Asia/Shanghai" -d mysql
+$ docker run --name mysql --net=host -v /mysql/datadir:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=mypwd -e "TZ=Asia/Shanghai" -d mysql
 ```
 ## 远程登录
 ```sql

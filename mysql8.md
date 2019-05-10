@@ -34,6 +34,7 @@ $ SHOW VARIABLES LIKE 'validate_password%';
 
 ```
 
+```sql
 CREATE TABLE `db_name`.`hdic_county` (
   `city_id` bigint(20) DEFAULT NULL COMMENT '市id',
   `county_id` bigint(20) NOT NULL COMMENT '区县id',
@@ -65,3 +66,4 @@ utf16: The UTF-16 encoding for the Unicode character set using two or four bytes
 utf16le: The UTF-16LE encoding for the Unicode character set. Like utf16 but little-endian rather than big-endian.
 utf32: The UTF-32 encoding for the Unicode character set using four bytes per character.
 */
+```

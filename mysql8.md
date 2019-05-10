@@ -1,4 +1,4 @@
-#install
+# install
 ```shell
 # https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/
 sudo wget https://dev.mysql.com/get/mysql80-community-release-el7-2.noarch.rpm

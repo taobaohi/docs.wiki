@@ -1,18 +1,22 @@
-# install
+## database design
+### time
+ - timestamp：与时区无关，可以在连接数据库时设置session的time zone，自动转化所有时区。
+ - datetime：
+## install
 ```shell
+## yum install
 # https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/
 sudo wget https://dev.mysql.com/get/mysql80-community-release-el7-2.noarch.rpm
 sudo rpm -Uvh mysql80-community-release-el7-2.noarch.rpm
 sudo yum install mysql-community-server
 sudo systemctl start mysqld
 sudo systemctl status status
-```
-## yum install
-```shell
+
+## docker install
 $ mkdir -p /mysql/datadir
 $ docker run --name mysql --net=host -v /mysql/datadir:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=mypwd -e "TZ=Asia/Shanghai" -d mysql
 ```
-## 远程登录
+## mysql cfg
 ```sql
 SELECT User,Password,Host FROM user;
 ## mysql8
@@ -20,19 +24,12 @@ SELECT User,authentication_string,Host FROM user;
 ## 可以更新为@'%'允许任意ip访问
 UPDATE user SET Host=@'%' WHERE User='root' AND Host='localhost';
 flush privileges;
-```
 ## 修改密码
-```
 sudo grep 'temporary password' /var/log/mysqld.log
 mysql -uroot -p
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'aaa@aaa';
 ```
-# 密码认证插件
-```
-# https://dev.mysql.com/doc/refman/5.7/en/validate-password-options-variables.html
-$ SHOW VARIABLES LIKE 'validate_password%';
 
-```
 ## CREATE TABLE
 ```sql
 CREATE TABLE `db_name`.`hdic_county` (

@@ -1,9 +1,11 @@
 ## database design
 ### time
 >
+时间是个复杂的概念，我们日常用的时间叫世界协调时间，
 timestamp：与时区无关，可以在连接数据库时设置session的time zone，自动转化所有时区。  
 datetime,时间类型，可以把系统时区设置为0时区，数据库时间统一使用UTC:0时间，在写入、更新数据时转化为标准时区时间，显示时转化为系统时区时间。  
-bigint: UTC:0时间转化为距1970:1:1的毫秒数，注意Unix时间戳的单位是秒。
+bigint: UTC:0时间转化为距1970-1-1的毫秒数，注意Unix timestamp是32bit的距离1970-1-1的秒数。
+
 ## install
 ```shell
 ## yum install

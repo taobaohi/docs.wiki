@@ -1,6 +1,6 @@
 ## shell(terminal) 
-www.bing.com 搜索'wsl'.
-[wsl](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
+www.bing.com 搜索'wsl'. [wsl](https://docs.microsoft.com/en-us/windows/wsl/install-win10)  
+
 [terminal](https://code.visualstudio.com/docs/editor/integrated-terminal#_configuration)
 ```
 File-->Preference-->Settings-->Search 'shell'

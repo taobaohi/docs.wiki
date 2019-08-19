@@ -30,7 +30,10 @@ flush privileges;
 ## 修改密码
 sudo grep 'temporary password' /var/log/mysqld.log
 mysql -uroot -p
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'aaa@aaa';
+use mysql;
+SELECT User,authentication_string,Host FROM user;
+-- 注意localhost已经修改为%
+ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '新密码'
 ```
 
 ## CREATE TABLE
